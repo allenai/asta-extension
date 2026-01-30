@@ -46,12 +46,12 @@ async function enhanceIdentifier (doi) {
 
 /**
  * Convert any identifier (DOI, ARXIV:, CorpusId:) to S2 corpusId
- * Returns { corpusId, textAvailability } or null
+ * Returns { corpusId, textAvailabilityStrict } or null
  */
 async function convertToCorpusId (identifier) {
   if (!identifier) return null
 
-  // Already have corpusId - still need to fetch textAvailability from API
+  // Already have corpusId - still need to fetch textAvailabilityStrict from API
   let prefixedId = identifier
   if (identifier.toLowerCase().startsWith('corpusid:')) {
     prefixedId = identifier // Already in correct format
@@ -60,17 +60,17 @@ async function convertToCorpusId (identifier) {
     prefixedId = `DOI:${identifier}`
   }
 
-  // Fetch paper data including textAvailability
+  // Fetch paper data including textAvailabilityStrict
   try {
     const result = await matchReferenceS2Batch({
       paperIds: [prefixedId]
-      // Default fields now include textAvailability
+      // Default fields now include textAvailabilityStrict
     })
 
     if (result && result[0] && result[0].corpusId) {
       return {
         corpusId: result[0].corpusId,
-        textAvailability: result[0].textAvailability
+        textAvailabilityStrict: result[0].textAvailabilityStrict
       }
     }
   } catch (e) {
@@ -131,7 +131,7 @@ export async function insertAstaPopup (doi) {
     return
   }
 
-  // Convert to corpusId and get textAvailability in one API call
+  // Convert to corpusId and get textAvailabilityStrict in one API call
   const result = await convertToCorpusId(identifier)
 
   if (!result) {
@@ -139,7 +139,7 @@ export async function insertAstaPopup (doi) {
   }
 
   // Only show popup for papers with full text available
-  if (result.textAvailability !== 'fulltext') {
+  if (result.textAvailabilityStrict !== 'fulltext') {
     return
   }
 

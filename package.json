@@ -1,7 +1,7 @@
 {
   "name": "asta-extension",
-  "version": "0.1.1",
-  "description": "Detects papers as you browse and lets you chat with AI about them—grounded in the actual content, powered by Asta from Ai2",
+  "version": "0.1.2",
+  "description": "Detects papers and lets you chat with AI, grounded in the actual content. A scientific research tool powered by Asta from Ai2.",
   "main": "index.js",
   "scripts": {
     "lint": "standard --verbose | snazzy && stylelint 'src/**/*.css'",

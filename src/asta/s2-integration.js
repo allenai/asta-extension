@@ -104,7 +104,7 @@ export const extractCorpusId = () => {
 // https://api.semanticscholar.org/api-docs/graph#tag/Paper-Data/operation/get_graph_paper_title_search
 export const matchReferenceS2 = async ({
   title,
-  fields = 'corpusId,textAvailability'
+  fields = 'corpusId,textAvailabilityStrict'
 } = {}) => {
   if (!title) {
     return null
@@ -146,7 +146,7 @@ export const matchReferenceS2 = async ({
 // https://api.semanticscholar.org/api-docs/graph#tag/Paper-Data/operation/post_graph_get_papers
 export const matchReferenceS2Batch = async ({
   paperIds,
-  fields = 'corpusId,textAvailability'
+  fields = 'corpusId,textAvailabilityStrict'
 }) => {
   if (!paperIds || !paperIds.length) {
     return null
