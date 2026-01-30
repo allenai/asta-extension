@@ -56,15 +56,15 @@ describe('insertAstaBadges', () => {
     jest.clearAllMocks()
     document.body.innerHTML = '<div id="container"></div>'
 
-    s2Integration.matchReferenceS2.mockResolvedValue({ corpusId: 123, textAvailability: 'fulltext' })
-    s2Integration.matchReferenceS2Batch.mockResolvedValue([{ corpusId: 456, textAvailability: 'fulltext' }])
+    s2Integration.matchReferenceS2.mockResolvedValue({ corpusId: 123, textAvailabilityStrict: 'fulltext' })
+    s2Integration.matchReferenceS2Batch.mockResolvedValue([{ corpusId: 456, textAvailabilityStrict: 'fulltext' }])
   })
 
   it('only inserts badges for papers with fulltext availability', async () => {
     s2Integration.matchReferenceS2
-      .mockResolvedValueOnce({ corpusId: 111, textAvailability: 'fulltext' })
-      .mockResolvedValueOnce({ corpusId: 222, textAvailability: 'abstract' })
-      .mockResolvedValueOnce({ corpusId: 333, textAvailability: 'none' })
+      .mockResolvedValueOnce({ corpusId: 111, textAvailabilityStrict: 'fulltext' })
+      .mockResolvedValueOnce({ corpusId: 222, textAvailabilityStrict: 'abstract' })
+      .mockResolvedValueOnce({ corpusId: 333, textAvailabilityStrict: 'none' })
 
     const container = document.getElementById('container')
     const mockFindDoiEls = () => [
@@ -113,7 +113,7 @@ describe('insertAstaBadges', () => {
       return new Promise(resolve => {
         setTimeout(() => {
           const id = parseInt(reference.title.split('-')[1])
-          resolve({ corpusId: id, textAvailability: 'fulltext' })
+          resolve({ corpusId: id, textAvailabilityStrict: 'fulltext' })
         }, 100)
       })
     })
@@ -123,7 +123,7 @@ describe('insertAstaBadges', () => {
         setTimeout(() => {
           const results = paperIds.map(id => ({
             corpusId: parseInt(id.replace('DOI:', '')),
-            textAvailability: 'fulltext'
+            textAvailabilityStrict: 'fulltext'
           }))
           resolve(results)
         }, 100)

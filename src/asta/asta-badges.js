@@ -84,7 +84,7 @@ export async function insertAstaBadges (badgeSite, findDoiEls) {
   }
 
   // Process references and DOIs in parallel (independent operations)
-  // Only add badges for papers with full text available (textAvailability === 'fulltext')
+  // Only add badges for papers with full text available (textAvailabilityStrict === 'fulltext')
   await Promise.all([
     // Process papers without DOIs via /search/match
     (async () => {
@@ -95,7 +95,7 @@ export async function insertAstaBadges (badgeSite, findDoiEls) {
           const result = await matchReferenceS2(el.reference)
           if (!result?.corpusId) {
             stats.refsNoCorpusId++
-          } else if (result.textAvailability !== 'fulltext') {
+          } else if (result.textAvailabilityStrict !== 'fulltext') {
             stats.refsNoFulltext++
           } else {
             badges.push({ ...el, corpusId: result.corpusId })
@@ -120,7 +120,7 @@ export async function insertAstaBadges (badgeSite, findDoiEls) {
           batch.forEach((badge, j) => {
             if (!result[j]?.corpusId) {
               stats.doisNoCorpusId++
-            } else if (result[j].textAvailability !== 'fulltext') {
+            } else if (result[j].textAvailabilityStrict !== 'fulltext') {
               stats.doisNoFulltext++
             } else {
               badges.push({ ...badge, corpusId: result[j].corpusId })
