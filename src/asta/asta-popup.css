@@ -5,6 +5,12 @@
   font-family: scite-icons;
   src: url('moz-extension://__MSG_@@extension_id__/fonts/scite-icons/scite-icons.woff2') format('woff2'),
        url('moz-extension://__MSG_@@extension_id__/fonts/scite-icons/scite-icons.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: scite-icons;
   src: url('chrome-extension://__MSG_@@extension_id__/fonts/scite-icons/scite-icons.woff2') format('woff2'),
        url('chrome-extension://__MSG_@@extension_id__/fonts/scite-icons/scite-icons.woff') format('woff');
   font-weight: normal;

@@ -91,3 +91,7 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+.hideMainContainer {
+  opacity: 0;
+}
