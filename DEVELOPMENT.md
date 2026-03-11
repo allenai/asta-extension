@@ -11,18 +11,20 @@ For environment variables and credentials, see the 1Password vault.
 1. Fetch and merge upstream:
    ```bash
    git fetch upstream
-   git checkout -b sync/upstream-YYYY-MM main
+   git checkout -b sync-upstream main
    git merge upstream/master
    ```
 
 2. Resolve conflicts:
-   - Keep ours: `manifest.json`, `src/index.js`, `src/badges.js`, `src/background.js`, `src/components/HideableTally.js`
+   - Keep ours for identity fields: `manifests/chrome.json`, `manifests/firefox.json`, `package.json` (name, version, description, URLs)
+   - These files have Asta logic mixed into upstream code. On conflict, keep ours but review upstream's changes for relevant bug fixes to port: `src/index.js`, `src/badges.js`, `src/background.js`, `src/components/HideableTally.js`
+   - Files under `src/asta/` are entirely ours and won't conflict
 
 3. Create PR using **merge commit** (not squash) to preserve git history for future syncs
 
 ## Releasing
 
-1. Update version in `package.json` and `extension/manifest.json`
+1. Update version in `package.json`, `manifests/chrome.json`, and `manifests/firefox.json`
 2. Merge to main
 3. Create a git tag:
    ```bash
